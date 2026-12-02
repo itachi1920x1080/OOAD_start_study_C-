@@ -1,0 +1,111 @@
+# កិច្ចការ Decorator Pattern
+
+សូមប្អូនៗបង្កើត C# Console Application មួយ ដើម្បីអនុវត្តទ្រឹស្តី និងកូដ Decorator Pattern ចាប់ពីទំព័រទី ៤ ក្នុងសៀវភៅសិក្សា។
+
+## សេចក្តីណែនាំ
+
+1. សរសេរកូដតាមឧទាហរណ៍ក្នុងសៀវភៅ។
+2. បញ្ចូលឈ្មោះរបស់ប្អូនក្នុងកម្មវិធី ហើយសាកល្បងដំណើរការកម្មវិធី។
+3. ថតរូបអេក្រង់ឱ្យឃើញទាំងកូដ និងលទ្ធផលកម្មវិធី។
+4. ផ្ញើរូបថតអេក្រង់ និងកូដជា Text file ទៅក្នុងក្រុមនេះ មុនម៉ោង 10:45 ថ្ងៃទី ២ ខែធ្នូ ឆ្នាំ ២០២៦។
+
+## ឈ្មោះឯកសារកូដ
+
+សូមដាក់ឈ្មោះ Text file តាមទម្រង់៖
+
+```text
+ឈ្មោះរបស់ប្អូន-Decorator Theory Code.txt
+```
+
+ឧទាហរណ៍ បើឈ្មោះប្អូន Chan Dara សូមដាក់ឈ្មោះឯកសារថា៖
+
+```text
+Chan Dara-Decorator Theory Code.txt
+```
+
+រូបខាងក្រោមគ្រាន់តែជាឧទាហរណ៍ប៉ុណ្ណោះ។ សូមប្តូរឈ្មោះក្នុងកូដទៅជាឈ្មោះរបស់ប្អូន។ ពេលដំណើរការកម្មវិធី ឈ្មោះដែលបានបញ្ចូលនឹងបង្ហាញនៅត្រង់រង្វង់ពណ៌លឿង។
+
+![ឧទាហរណ៍ពីគ្រូ](Teacher_image.png)
+
+## លទ្ធផលរបស់ខ្ញុំ
+
+![លទ្ធផលកម្មវិធីរបស់ខ្ញុំ](My_result_image.png)
+
+## កូដ
+
+```csharp
+using System;
+
+interface IComponent
+{
+    string Operation();
+}
+
+class Component : IComponent 
+{
+ public string Operation()
+    {
+        return "I am walking ";
+    }
+}
+class DecoratorA : IComponent
+{
+    IComponent component;
+    public DecoratorA(IComponent c)
+    {
+        component = c;
+    }
+    public string Operation()
+    {
+        string s = component.Operation();
+        s += "and listening to classic FM";
+        return s;
+    }
+}
+
+class DecoratorB: IComponent
+{
+    IComponent component;
+    public string addedState = "past the coffee shop";
+    public DecoratorB (IComponent c)
+    {
+        component = c;
+    }
+    public string Operation()
+    {
+        string s = component.Operation();
+        s += "to school ";
+        return s;
+    }
+    public string AddedBehavior()
+    {
+        return "and I bought a cappuccino";
+    }
+}
+class DecoratorPattern
+{
+    static void Display (string s ,IComponent c)
+    {
+        Console.WriteLine(s + c.Operation());
+    }
+
+    static void Main()
+    {
+        Console.WriteLine("Decorator Pattern\n");
+        IComponent component = new Component();
+        Display("1. Basic component: ", component);
+        Display("2. A-decorator: ", new DecoratorA(component));
+        Display("3. B-decorator: ", new DecoratorB(component));
+        Display("4. B-A-decorator: ", new DecoratorB(new DecoratorA(component)));
+        DecoratorB b = new DecoratorB(new Component());
+        Display("5. A-B-decorator: ", new DecoratorA(b));
+
+
+
+        Console.WriteLine("\t\t\t" + b.addedState + b.AddedBehavior());
+        Console.WriteLine("\n MAO VISAL");
+
+    }
+
+}
+```
